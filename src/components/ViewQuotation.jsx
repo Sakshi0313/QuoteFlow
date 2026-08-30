@@ -60,12 +60,18 @@ const ViewQuotation = () => {
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 py-8">
 
-        <div className="mb-4">
+        <div className="mb-4 flex items-center gap-3">
           <button
             onClick={() => navigate('/quotations')}
-            className="text-blue-600 text-sm hover:underline"
+            className="text-purple-600 text-sm hover:underline"
           >
             ← Back to Quotations
+          </button>
+          <button
+            onClick={() => navigate(`/quotations/${id}/edit`)}
+            className="ml-auto bg-yellow-50 text-yellow-600 border border-yellow-200 px-4 py-1.5 rounded-md text-sm font-medium hover:bg-yellow-100 transition"
+          >
+            Edit Quotation
           </button>
         </div>
 
@@ -74,7 +80,7 @@ const ViewQuotation = () => {
           {/* Header */}
           <div className="flex justify-between items-start border-b pb-6 mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-blue-600">QuoteFlow</h1>
+              <h1 className="text-3xl font-bold text-purple-600">QuoteFlow</h1>
               <p className="text-gray-500 text-sm mt-1">Quotation Management System</p>
             </div>
             <div className="text-right">
@@ -123,7 +129,7 @@ const ViewQuotation = () => {
           <div className="mb-8 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-blue-600 text-white">
+                <tr className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
                   <th className="px-4 py-3 text-left font-semibold">#</th>
                   <th className="px-4 py-3 text-left font-semibold">Product / Service</th>
                   <th className="px-4 py-3 text-center font-semibold">Qty</th>

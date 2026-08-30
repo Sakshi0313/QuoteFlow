@@ -4,29 +4,50 @@ import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
   const navigate = useNavigate()
+  const [isSignUp, setIsSignUp] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [successMsg, setSuccessMsg] = useState('')
 
-  const handleLogin = async (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)
     setError('')
+    setSuccessMsg('')
 
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-
-    if (error) {
-      setError('Invalid email or password. Please try again.')
-      setLoading(false)
+    if (isSignUp) {
+      const { error } = await supabase.auth.signUp({ email, password })
+      if (error) {
+        setError(error.message)
+      } else {
+        setSuccessMsg('Account created! You can now log in.')
+        setIsSignUp(false)
+        setEmail('')
+        setPassword('')
+      }
     } else {
-      navigate('/quotations')
+      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) {
+        setError('Invalid email or password. Please try again.')
+      } else {
+        navigate('/quotations')
+      }
     }
+
+    setLoading(false)
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center px-4">
-      <div className="bg-white p-8 rounded-xl shadow-xl w-full max-w-md">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center px-4 relative overflow-hidden">
+
+      {/* Decorative background circles */}
+      <div className="absolute top-[-80px] left-[-80px] w-72 h-72 bg-purple-500 opacity-20 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-[-60px] right-[-60px] w-96 h-96 bg-indigo-500 opacity-20 rounded-full blur-3xl"></div>
+      <div className="absolute top-1/2 left-1/4 w-40 h-40 bg-pink-500 opacity-10 rounded-full blur-2xl"></div>
+
+      <div className="bg-white bg-opacity-95 backdrop-blur-sm p-8 rounded-xl shadow-2xl w-full max-w-md relative z-10">
 
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-blue-100 rounded-full mb-4">
@@ -39,7 +60,7 @@ const Login = () => {
           <p className="text-gray-500 mt-1 text-sm">Quotation Management System</p>
         </div>
 
-        <form onSubmit={handleLogin} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email Address
@@ -77,17 +98,36 @@ const Login = () => {
             </div>
           )}
 
+          {successMsg && (
+            <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-sm px-3 py-2.5 rounded-lg">
+              <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              {successMsg}
+            </div>
+          )}
+
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2.5 rounded-lg font-medium hover:bg-blue-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-2.5 rounded-lg font-medium hover:from-purple-700 hover:to-indigo-700 transition disabled:opacity-50 flex items-center justify-center gap-2 shadow-md"
           >
             {loading && (
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
             )}
-            {loading ? 'Logging in...' : 'Login'}
+            {loading ? (isSignUp ? 'Creating account...' : 'Logging in...') : (isSignUp ? 'Sign Up' : 'Login')}
           </button>
         </form>
+
+        <div className="text-center mt-6 text-sm text-gray-500">
+          {isSignUp ? 'Already have an account?' : "Don't have an account?"}
+          <button
+            onClick={() => { setIsSignUp(!isSignUp); setError(''); setSuccessMsg('') }}
+            className="ml-1 text-blue-600 font-medium hover:underline"
+          >
+            {isSignUp ? 'Login' : 'Sign Up'}
+          </button>
+        </div>
 
       </div>
     </div>

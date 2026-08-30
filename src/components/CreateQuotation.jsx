@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
 import Navbar from './Navbar'
@@ -34,6 +34,19 @@ const CreateQuotation = () => {
     quotation_date: '',
     valid_until: '',
   })
+
+  // Auto-generate quotation number
+  useEffect(() => {
+    const generateQuotationNumber = async () => {
+      const { count } = await supabase
+        .from('quotations')
+        .select('*', { count: 'exact', head: true })
+      const next = (count || 0) + 1
+      const padded = String(next).padStart(3, '0')
+      setQuotationInfo((prev) => ({ ...prev, quotation_number: `QT-${padded}` }))
+    }
+    generateQuotationNumber()
+  }, [])
 
   const [products, setProducts] = useState([emptyProduct()])
 
@@ -217,8 +230,8 @@ const CreateQuotation = () => {
                   name="quotation_number"
                   value={quotationInfo.quotation_number}
                   onChange={handleQuotationInfoChange}
-                  placeholder="e.g. QT-001"
-                  className="w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  readOnly
+                  className="w-full border border-gray-200 bg-gray-50 rounded-md px-3 py-2 text-gray-600 cursor-not-allowed focus:outline-none"
                 />
               </div>
               <div>
@@ -293,7 +306,7 @@ const CreateQuotation = () => {
             <button
               type="button"
               onClick={addProduct}
-              className="mt-4 text-blue-600 border border-blue-600 px-4 py-1.5 rounded-md text-sm hover:bg-blue-50 transition"
+              className="mt-4 text-purple-600 border border-purple-600 px-4 py-1.5 rounded-md text-sm hover:bg-purple-50 transition"
             >
               + Add Product
             </button>
@@ -340,7 +353,7 @@ const CreateQuotation = () => {
             <button
               type="submit"
               disabled={loading}
-              className="bg-blue-600 text-white px-6 py-2 rounded-md font-medium hover:bg-blue-700 transition disabled:opacity-50"
+              className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-6 py-2 rounded-md font-medium hover:from-purple-700 hover:to-indigo-700 transition disabled:opacity-50 shadow-sm"
             >
               {loading ? 'Saving...' : 'Save Quotation'}
             </button>

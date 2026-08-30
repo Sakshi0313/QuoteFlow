@@ -50,15 +50,15 @@ const QuotationList = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
       <div className="max-w-6xl mx-auto px-4 py-8">
 
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-800">Quotations</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">Quotations</h2>
           <button
             onClick={() => navigate('/quotations/create')}
-            className="bg-blue-600 text-white px-5 py-2 rounded-md font-medium hover:bg-blue-700 transition"
+            className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-5 py-2 rounded-md font-medium hover:from-purple-700 hover:to-indigo-700 transition shadow-sm"
           >
             + Create New Quotation
           </button>
@@ -72,10 +72,10 @@ const QuotationList = () => {
             <p className="text-gray-400 text-sm mt-1">Click "Create New Quotation" to get started.</p>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm overflow-hidden">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-gray-50 text-gray-600 text-left border-b">
+                <tr className="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-left border-b dark:border-gray-600">
                   <th className="px-4 py-3 font-semibold">Quotation No.</th>
                   <th className="px-4 py-3 font-semibold">Customer</th>
                   <th className="px-4 py-3 font-semibold">Company</th>
@@ -86,23 +86,29 @@ const QuotationList = () => {
               </thead>
               <tbody>
                 {quotations.map((q) => (
-                  <tr key={q.id} className="border-b hover:bg-gray-50 transition">
-                    <td className="px-4 py-3 font-medium text-blue-600">
+                  <tr key={q.id} className="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    <td className="px-4 py-3 font-medium text-purple-600">
                       {q.quotation_number || '-'}
                     </td>
-                    <td className="px-4 py-3 text-gray-800">{q.customer_name}</td>
-                    <td className="px-4 py-3 text-gray-600">{q.company_name || '-'}</td>
-                    <td className="px-4 py-3 text-gray-600">{formatDate(q.quotation_date)}</td>
-                    <td className="px-4 py-3 text-right font-medium text-gray-800">
+                    <td className="px-4 py-3 text-gray-800 dark:text-gray-100">{q.customer_name}</td>
+                    <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{q.company_name || '-'}</td>
+                    <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{formatDate(q.quotation_date)}</td>
+                    <td className="px-4 py-3 text-right font-medium text-gray-800 dark:text-gray-100">
                       {formatAmount(q.total)}
                     </td>
                     <td className="px-4 py-3 text-center">
                       <div className="flex justify-center gap-2">
                         <button
                           onClick={() => navigate(`/quotations/${q.id}`)}
-                          className="bg-blue-50 text-blue-600 px-3 py-1 rounded text-xs font-medium hover:bg-blue-100 transition"
+                          className="bg-purple-50 text-purple-600 px-3 py-1 rounded text-xs font-medium hover:bg-purple-100 transition"
                         >
                           View
+                        </button>
+                        <button
+                          onClick={() => navigate(`/quotations/${q.id}/edit`)}
+                          className="bg-yellow-50 text-yellow-600 px-3 py-1 rounded text-xs font-medium hover:bg-yellow-100 transition"
+                        >
+                          Edit
                         </button>
                         <button
                           onClick={() => setDeleteId(q.id)}
