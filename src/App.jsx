@@ -3,6 +3,7 @@ import Login from './components/Login'
 import QuotationList from './components/QuotationList'
 import CreateQuotation from './components/CreateQuotation'
 import ViewQuotation from './components/ViewQuotation'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function App() {
   return (
@@ -10,9 +11,15 @@ function App() {
       <Routes>
         <Route path="/" element={<Navigate to="/login" />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/quotations" element={<QuotationList />} />
-        <Route path="/quotations/create" element={<CreateQuotation />} />
-        <Route path="/quotations/:id" element={<ViewQuotation />} />
+        <Route path="/quotations" element={
+          <ProtectedRoute><QuotationList /></ProtectedRoute>
+        } />
+        <Route path="/quotations/create" element={
+          <ProtectedRoute><CreateQuotation /></ProtectedRoute>
+        } />
+        <Route path="/quotations/:id" element={
+          <ProtectedRoute><ViewQuotation /></ProtectedRoute>
+        } />
       </Routes>
     </BrowserRouter>
   )
