@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { supabase } from '../lib/supabaseClient'
+import Spinner from './Spinner'
 
 const ProtectedRoute = ({ children }) => {
   const [session, setSession] = useState(undefined)
@@ -18,11 +19,7 @@ const ProtectedRoute = ({ children }) => {
   }, [])
 
   if (session === undefined) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Loading...</p>
-      </div>
-    )
+    return <Spinner />
   }
 
   if (!session) {

@@ -20,6 +20,7 @@ const CreateQuotation = () => {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
   const [errors, setErrors] = useState({})
+  const [success, setSuccess] = useState(false)
 
   const [customer, setCustomer] = useState({
     customer_name: '',
@@ -132,7 +133,8 @@ const CreateQuotation = () => {
       return
     }
 
-    navigate('/quotations')
+    setSuccess(true)
+    setTimeout(() => navigate('/quotations'), 1500)
   }
 
   return (
@@ -318,11 +320,22 @@ const CreateQuotation = () => {
           </div>
 
           {errors.save && (
-            <div className="bg-red-50 text-red-600 text-sm px-4 py-3 rounded-md">
+            <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-lg">
+              <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+              </svg>
               {errors.save}
             </div>
           )}
 
+          {success && (
+            <div className="flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 text-sm px-4 py-3 rounded-lg">
+              <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              Quotation saved successfully! Redirecting...
+            </div>
+          )}
           <div className="flex gap-3">
             <button
               type="submit"
