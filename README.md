@@ -28,7 +28,7 @@ A quotation management web application for software and finance companies. Built
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/quoteflow.git
+git clone https://github.com/Sakshi0313/QuoteFlow
 cd quoteflow
 npm install
 ```
@@ -89,15 +89,15 @@ create policy "Allow all for authenticated users" on quotation_items
 ## Test Login Credentials
 
 ```
-Email: your_test_email@example.com
-Password: your_test_password
+Email: sakshipawar0313@gmail.com
+Password: Sakshu*0313
 ```
 
-> Replace with your actual Supabase test user credentials before submitting.
+> Create this user in Supabase Authentication → Users before testing.
 
 ## Deployment
 
-Deployed on Vercel: [Live URL here]
+Deployed on Vercel: https://quote-flow-xi.vercel.app
 
 To deploy:
 1. Push code to GitHub
